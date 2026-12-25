@@ -39,7 +39,7 @@ jobs:
         run: unzip -o LeoAI_Android_Projeto.zip
 
       - name: Corrigir compatibilidade Java e Kotlin
-        working-directory: LeoAI_Android
+        
         run: |
           python3 - <<'PY'
           from pathlib import Path
