@@ -20,7 +20,12 @@ jobs:
           distribution: temurin
           java-version: 17
 
-    
+      - name: Extrair projeto Android
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          unzip -o LeoAI_Android_Projeto.zip -d projeto_extraido
+          find projeto_extraido -name settings.gradle.kts
 
       - name: Preparar Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -28,11 +33,15 @@ jobs:
           gradle-version: '8.10'
 
       - name: Compilar APK
-        run: gradle assembleDebug
+        run: |
+          PROJECT_DIR=$(dirname "$(find projeto_extraido -name settings.gradle.kts -print -quit)")
+          echo "Projeto encontrado em: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
           name: LeoAI-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: projeto_extraido/**/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
