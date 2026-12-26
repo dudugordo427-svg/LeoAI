@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "879175598913",
+    "project_id": "leo-ai-69eff",
+    "storage_bucket": "leo-ai-69eff.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:879175598913:android:863ecbd5078413bb4017c0",
+        "android_client_info": {
+          "package_name": "com.leoai.assistant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXvAM6dRUAt-UudO_67bFyd2YE4X7Iwcw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
